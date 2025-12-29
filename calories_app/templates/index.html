@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calories Burnt Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+        .container {
+            width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h2 {
+            text-align: center;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calories Burnt Predictor</h2>
+
+    <form method="POST" action="/predict">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <input type="number" name="height" placeholder="Height (cm)" required>
+
+        <input type="number" name="weight" placeholder="Weight (kg)" required>
+
+        <input type="number" name="duration" placeholder="Workout Duration (mins)" required>
+
+        <input type="number" name="heart_rate" placeholder="Heart Rate" required>
+
+        <input type="number" name="body_temp" placeholder="Body Temperature (°C)" step="0.1" required>
+
+        <!-- GENDER DROPDOWN -->
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            🔥 Calories Burned: {{ prediction }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
